@@ -3,13 +3,16 @@
 	height: var(--header--height);
 	background-color: var(--color-surface);
 	border-bottom: 1px solid var(--color-border);
-	position: fixed;
+	position: sticky;
 	top: 0;
 	left: 0;
 	display: flex;
 	align-items: center;
 	gap: 30px;
 	padding: 0 28px;
+	border-top: solid 2px var(--color-accent);
+	z-index: 20;
+	user-select: none;
 }
 
 .logo__content {
@@ -24,15 +27,18 @@
 }
 
 .logo__content_big {
+	text-transform: uppercase;
 	font-size: 24px;
 	color: var(--color-text);
+	font-weight: 800;
+	letter-spacing: .12em;
 }
 
-.logo__content_small {
-	text-transform: capitalize;
-	font-size: 18px;
+.logo__content_small {	
+	font-size: 11px;
 	color: var(--color-text-light);
 	align-self: center;
+	letter-spacing: .3em;
 }
 
 .player {
@@ -40,6 +46,7 @@
 	display: flex;
 	align-items: center;
 	gap: 30px;
+	padding-right: 5px;
 }
 
 .player__btns {
@@ -57,12 +64,17 @@
 	justify-content: center;
 }
 
+.player__btn_play {
+	width: 52px;
+	height: 52px;
+}
+
 .player__btns__volume {
 	position: absolute;
 	bottom: 0;
 	left: 0;
 	width: 100%;
-	transform: translateY(100%);
+	transform: translateY(80%);
 	padding: 4px 10px;
 	display: flex;
 	align-items: center;
@@ -126,7 +138,7 @@
 .player__progress {
 	flex-grow: 1;
 	width: 100%;
-	height: 6px;
+	height: 4px;
 	background-color: #DDE3EB;
 	border-radius: var(--radius-pill);
 	position: relative;
@@ -148,16 +160,18 @@
 	transform: translate(-50%, -50%);
 	border-radius: 50%;
 	border: 3px solid var(--color-accent);
-	box-shadow: 0 2px 8px rgba(0,0,0,.15);
-	width: 16px;
-	height: 16px;
+	box-shadow:
+				0 0 0 4px rgba(229,57,53,.15),
+				0 0 18px rgba(229,57,53,.45);
+	width: 18px;
+	height: 18px;
 	background-color: var(--color-surface);
 	transition: border .2s ease, transform .2s ease;
 }
 
 .player__progress__title {
 	position: absolute;
-	bottom: -36px;
+	bottom: -28px;
 	left: 10px;
 	font-size: 14px;
 	color: var(--color-text);
@@ -174,11 +188,8 @@
 
 .player__progress__title_separator,
 .player__progress__title_episode {
-	font-weight: 500;
-}
-
-.player__progress__title_episode {
 	color: var(--color-text-light);
+	font-weight: 500;
 }
 
 .player__progress_title__info_icon svg {
@@ -204,10 +215,13 @@
 	width: 200px;
 	padding: 0 14px 0 40px;
 	font-size: 15px;
-	background-color: #fff;
-	border: 1px solid var(--color-border);
+	background-color: #1F2328;
+	box-shadow:
+					inset 0 0 0 1px #30353D;
 	transition: .2s ease;
 	border-radius: var(--radius-sm);
+	color: var(--color-text);
+	user-select: auto;
 }
 
 .search::placeholder {
@@ -216,7 +230,9 @@
 
 .search:focus {
 	border-color: var(--color-accent);
-	box-shadow: 0 0 0 4px rgba(79, 125, 243, .12);
+	box-shadow:
+					0 0 0 3px rgba(229,57,53,.18),
+					inset 0 0 0 1px var(--accent);
 }
 
 .search__icon {
