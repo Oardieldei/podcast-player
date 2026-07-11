@@ -1,6 +1,5 @@
 const crypto = require("crypto")
 
-
 const BASE_URL = "https://api.podcastindex.org/api/1.0"
 
 
@@ -42,7 +41,6 @@ function formatPodcast(feed) {
 function formatCategories(categories = {}) {
 	return Object.values(categories)
 }
-
 
 async function getTrendingPodcasts() {
 
