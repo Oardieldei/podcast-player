@@ -1,46 +1,102 @@
-exports.handler = async(event)=>{
-
-	const url =
-		event.queryStringParameters.url
+const fallback = require("fs")
+const path = require("path")
 
 
-	if(!url){
-		return {
-			statusCode:404
-		}
+exports.handler = async (event) => {
+
+	const imageUrl =
+		event.queryStringParameters?.url
+
+
+	if (!imageUrl) {
+		return getFallback()
 	}
 
 
-	try{
+	try {
 
-		const response =
-			await fetch(url)
+		const response = await fetch(imageUrl, {
+			headers: {
+				"User-Agent":
+					"Mozilla/5.0"
+			}
+		})
+
+
+		if (!response.ok) {
+			throw new Error(
+				`Image request failed ${response.status}`
+			)
+		}
+
+
+		const contentType =
+			response.headers.get("content-type")
+			|| "image/jpeg"
 
 
 		const buffer =
-			await response.arrayBuffer()
+			Buffer.from(
+				await response.arrayBuffer()
+			)
 
 
 		return {
 			statusCode:200,
+
 			headers:{
-				"Content-Type":
-				response.headers.get("content-type")
+				"Content-Type":contentType,
+				"Cache-Control":
+					"public, max-age=86400"
 			},
+
 			body:
-			Buffer.from(buffer)
-			.toString("base64"),
+				buffer.toString("base64"),
 
 			isBase64Encoded:true
 		}
 
 
-	}catch(e){
+	}
+	catch(error){
 
-		return {
-			statusCode:500
-		}
+		console.error(
+			"IMAGE ERROR:",
+			error.message
+		)
+
+		return getFallback()
 
 	}
 
+}
+
+
+function getFallback(){
+
+	const file =
+		path.join(
+			__dirname,
+			"../../img/no-image.png"
+		)
+
+
+	const image =
+		fallback.readFileSync(file)
+
+
+	return {
+
+		statusCode:200,
+
+		headers:{
+			"Content-Type":
+				"image/png"
+		},
+
+		body:
+			image.toString("base64"),
+
+		isBase64Encoded:true
+	}
 }
