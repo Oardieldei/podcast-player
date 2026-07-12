@@ -1,7 +1,3 @@
-const fallback = require("fs")
-const path = require("path")
-
-
 exports.handler = async (event) => {
 
 	const imageUrl =
@@ -9,7 +5,7 @@ exports.handler = async (event) => {
 
 
 	if (!imageUrl) {
-		return getFallback()
+		return fallback()
 	}
 
 
@@ -17,8 +13,7 @@ exports.handler = async (event) => {
 
 		const response = await fetch(imageUrl, {
 			headers: {
-				"User-Agent":
-					"Mozilla/5.0"
+				"User-Agent": "Mozilla/5.0"
 			}
 		})
 
@@ -30,11 +25,6 @@ exports.handler = async (event) => {
 		}
 
 
-		const contentType =
-			response.headers.get("content-type")
-			|| "image/jpeg"
-
-
 		const buffer =
 			Buffer.from(
 				await response.arrayBuffer()
@@ -42,10 +32,13 @@ exports.handler = async (event) => {
 
 
 		return {
-			statusCode:200,
+			statusCode: 200,
 
-			headers:{
-				"Content-Type":contentType,
+			headers: {
+				"Content-Type":
+					response.headers.get("content-type")
+					|| "image/jpeg",
+
 				"Cache-Control":
 					"public, max-age=86400"
 			},
@@ -53,50 +46,30 @@ exports.handler = async (event) => {
 			body:
 				buffer.toString("base64"),
 
-			isBase64Encoded:true
+			isBase64Encoded: true
 		}
 
 
-	}
-	catch(error){
+	} catch(error) {
 
 		console.error(
 			"IMAGE ERROR:",
 			error.message
 		)
 
-		return getFallback()
-
+		return fallback()
 	}
 
 }
 
 
-function getFallback(){
-
-	const file =
-		path.join(
-			__dirname,
-			"../../img/no-image.png"
-		)
-
-
-	const image =
-		fallback.readFileSync(file)
-
+function fallback() {
 
 	return {
+		statusCode: 302,
 
-		statusCode:200,
-
-		headers:{
-			"Content-Type":
-				"image/png"
-		},
-
-		body:
-			image.toString("base64"),
-
-		isBase64Encoded:true
+		headers: {
+			Location: "/img/no-image.png"
+		}
 	}
 }
