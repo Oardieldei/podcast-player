@@ -38,11 +38,33 @@ exports.handler = async (event) => {
 			)
 		}
 
+		const contentLength =
+			response.headers.get("content-length")
+
+
+		if (
+			contentLength &&
+			Number(contentLength) > 3_000_000
+		) {
+			throw new Error(
+				"Image too large"
+			)
+		}
+
+
+		const arrayBuffer =
+			await response.arrayBuffer()
+
+
+		if (arrayBuffer.byteLength > 3_000_000) {
+			throw new Error(
+				"Image too large"
+			)
+		}
+
 
 		const buffer =
-			Buffer.from(
-				await response.arrayBuffer()
-			)
+			Buffer.from(arrayBuffer)
 
 
 		return {
@@ -79,16 +101,13 @@ exports.handler = async (event) => {
 
 function fallback() {
 
-	const filePath =
-		path.join(
-			process.cwd(),
-			"img",
-			"no-image.png"
-		)
-
-
 	const image =
-		fs.readFileSync(filePath)
+		fs.readFileSync(
+			path.join(
+				__dirname,
+				"no-image.png"
+			)
+		)
 
 
 	return {
