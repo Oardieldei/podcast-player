@@ -1,6 +1,6 @@
 import { playEpisode } from "../player/audio.js"
 import { setCurrentEpisode } from "../player/player-state.js"
-import { updatePlayeingEpisodeInfo } from "../player/player-info.js"
+import { updatePlayeingEpisodeInfo, getReadableTime } from "../player/player-info.js"
 
 export function createPodcastItemPage(podcast) {
 	const section = document.createElement("section")
@@ -176,7 +176,7 @@ function createEpisodeContent(episode) {
 
 	meta.innerHTML = `
 		<span>${episode.datePublishedPretty}</span>
-		<span>${episode.episodeType}</span>
+		<span>Duration: ${getReadableTime(episode.duration)}</span>
 	`
 
 	wrapper.append(

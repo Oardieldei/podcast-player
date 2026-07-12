@@ -14,7 +14,7 @@ export function updatePlayingTime() {
 }
 
 
-function getReadableTime(time) {
+export function getReadableTime(time) {
 	const totalSeconds = Math.floor(time)
 
 	const hours = Math.floor(totalSeconds / 3600)

@@ -144,6 +144,7 @@ async function getPodcastEpisodes(id) {
 }
 
 function formatEpisode(episode) {
+	console.log(episode)
 	return {
 		id: episode.id,
 		title: episode.title,
@@ -152,7 +153,8 @@ function formatEpisode(episode) {
 		enclosureUrl: episode.enclosureUrl,
 		episodeType: episode.episodeType,
 		image: episode.image,
-		feedImage: episode.feedImage
+		feedImage: episode.feedImage,
+		duration: episode.duration
 	}
 }
 
