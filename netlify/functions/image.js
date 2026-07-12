@@ -11,11 +11,22 @@ exports.handler = async (event) => {
 
 	try {
 
+		const controller = new AbortController()
+
+		const timeout = setTimeout(() => {
+			controller.abort()
+		}, 5000)
+
+
 		const response = await fetch(imageUrl, {
 			headers: {
 				"User-Agent": "Mozilla/5.0"
-			}
+			},
+			signal: controller.signal
 		})
+
+
+		clearTimeout(timeout)
 
 
 		if (!response.ok) {
@@ -50,7 +61,7 @@ exports.handler = async (event) => {
 		}
 
 
-	} catch(error) {
+	} catch (error) {
 
 		console.error(
 			"IMAGE ERROR:",
