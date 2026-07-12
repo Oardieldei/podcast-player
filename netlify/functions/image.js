@@ -5,7 +5,7 @@ exports.handler = async (event) => {
 
 
 	if (!imageUrl) {
-		return redirectFallback()
+		return fallback()
 	}
 
 
@@ -26,16 +26,38 @@ exports.handler = async (event) => {
 		}
 
 
+		const contentLength =
+			response.headers.get("content-length")
+
+
+		if (
+			contentLength &&
+			Number(contentLength) > 4_000_000
+		) {
+			throw new Error(
+				"Image too large"
+			)
+		}
+
+
 		const buffer =
 			Buffer.from(
 				await response.arrayBuffer()
 			)
 
 
-		return {
-			statusCode: 200,
+		if (buffer.length > 4_000_000) {
+			throw new Error(
+				"Image too large"
+			)
+		}
 
-			headers: {
+
+		return {
+
+			statusCode:200,
+
+			headers:{
 				"Content-Type":
 					response.headers.get("content-type")
 					|| "image/jpeg",
@@ -47,29 +69,29 @@ exports.handler = async (event) => {
 			body:
 				buffer.toString("base64"),
 
-			isBase64Encoded: true
+			isBase64Encoded:true
 		}
 
 
 	}
-	catch(error) {
+	catch(error){
 
 		console.log(
 			"IMAGE FALLBACK:",
-			imageUrl,
 			error.message
 		)
 
-		return redirectFallback()
+		return fallback()
 	}
 }
 
 
 
-function redirectFallback(){
+function fallback(){
 
 	return {
-		statusCode: 302,
+
+		statusCode:302,
 
 		headers:{
 			Location:
