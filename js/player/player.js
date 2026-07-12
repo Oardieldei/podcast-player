@@ -1,5 +1,6 @@
-import { addPlayerControlsActions } from "./player-item.js"
+import { addPlayerControlsActions, progressbarAction } from "./player-item.js"
 
 export function runPlayer() {
 	addPlayerControlsActions()
+	progressbarAction()
 }

@@ -1,5 +1,6 @@
-import { updateVolumeRange } from "./volume-input-bg.js";
+import { updateVolumeRange, changeVolume } from "./volume-input-bg.js"
 
 export function volumeActions() {
 	updateVolumeRange()
+	changeVolume()
 }

@@ -6,10 +6,15 @@ const mainItem = document.querySelector('.main')
 
 export async function fillMainPodcastTranding() {
 	mainItem.innerHTML = ''
+	showLoader()
 
-	const response = await getTrendingPodcasts()
+	try {
+		const response = await getTrendingPodcasts()
 
-	mainItem.append(createPodcastPage(response, 'Trending Podcasts'))
+		mainItem.append(createPodcastPage(response, 'Trending Podcasts'))
+	} finally {
+		hideLoader()
+	}
 }
 
 export async function fillMainPodcastSearch(query) {
@@ -17,23 +22,44 @@ export async function fillMainPodcastSearch(query) {
 	const quer = searchItem.value.trim()
 
 	if (!quer) {
+		fillMainPodcastTranding()
 		return
 	}
 
 	mainItem.innerHTML = ''
+	showLoader()
 
-	const response = await searchPodcasts(query)
-	if (!response) {
-		return
+	try {
+		const response = await searchPodcasts(query)
+		if (!response) {
+			return
+		}
+
+		mainItem.append(createPodcastPage(response, `Search: ${searchItem.value}`))
+	} finally {
+		hideLoader()
 	}
-
-	mainItem.append(createPodcastPage(response, `Search: ${searchItem.value}`))
 }
 
 export async function fillMainPodcastInfo(id) {
 	mainItem.innerHTML = ''
+	showLoader()
 
-	const response = await getPodcastDetails(id)
+	try {
+		const response = await getPodcastDetails(id)
 
-	mainItem.append(createPodcastItemPage(response, 'Podcast Info?'))
+		mainItem.append(createPodcastItemPage(response, 'Podcast Info?'))
+	} finally {
+		hideLoader()
+	}
+}
+
+const loader = document.querySelector(".loader")
+
+function showLoader() {
+	loader.classList.remove("displayNone")
+}
+
+function hideLoader() {
+	loader.classList.add("displayNone")
 }

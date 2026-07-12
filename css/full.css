@@ -39,3 +39,14 @@
 	font-family: "Inter", sans-serif;
 	position: relative;
 }
+
+.loader {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+}
+
+.loader.hidden {
+    display: none;
+}

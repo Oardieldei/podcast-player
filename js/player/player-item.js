@@ -3,6 +3,7 @@ import { updatePlayingTime } from "./player-info.js"
 
 const audio = document.querySelector("#audioPlayer")
 const playButton = document.querySelector('.player__btn_play')
+const progress = document.querySelector('.player__progress')
 const progressBar = document.querySelector('.player__progress_filled')
 const progressPoint = document.querySelector('.player__progress_point')
 const progressTitle = document.querySelector('.player__progress__title')
@@ -10,7 +11,9 @@ const progressTitle = document.querySelector('.player__progress__title')
 export function addPlayerControlsActions() {
 	playButton.addEventListener(
 		"click",
-		togglePlay
+		() => {
+			if (!playButton.contains('disabled')) togglePlay()
+		}
 	)
 
 	audio.addEventListener(
@@ -41,5 +44,39 @@ export function addPlayerControlsActions() {
 	audio.addEventListener('loadstart', () => {
 		playButton.classList.remove('disabled')
 		progressTitle.classList.remove('displayNone')
+	})
+}
+
+export function progressbarAction() {
+	let isDragging = false
+
+	function scrub(e) {
+		const rect = progress.getBoundingClientRect()
+		const x = e.clientX - rect.left
+
+		let percent = x / rect.width
+		percent = Math.min(1, Math.max(0, percent))
+
+		audio.currentTime = percent * audio.duration
+	}
+
+	progress.addEventListener("pointerdown", (e) => {
+		isDragging = true
+		progress.setPointerCapture(e.pointerId)
+		scrub(e)
+	})
+
+	progress.addEventListener("pointermove", (e) => {
+		if (!isDragging) return
+		scrub(e)
+	})
+
+	progress.addEventListener("pointerup", (e) => {
+		isDragging = false
+		progress.releasePointerCapture(e.pointerId)
+	})
+
+	progress.addEventListener("pointercancel", () => {
+		isDragging = false
 	})
 }
