@@ -50,7 +50,6 @@ export function addPlayerControlsActions() {
 }
 
 export function progressbarAction() {
-	if (!audio.src) return
 	let isDragging = false
 
 	function scrub(e) {
@@ -70,6 +69,7 @@ export function progressbarAction() {
 		) {
 			return
 		}
+		if (!audio.duration) return
 		isDragging = true
 		progress.setPointerCapture(e.pointerId)
 		scrub(e)
