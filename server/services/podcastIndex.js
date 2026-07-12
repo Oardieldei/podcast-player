@@ -38,8 +38,8 @@ function formatPodcast(feed) {
 	}
 }
 
-function formatCategories(categories = {}) {
-	return Object.values(categories)
+function formatCategories(categories) {
+	return Object.values(categories ?? {})
 }
 
 async function getTrendingPodcasts() {
@@ -157,9 +157,6 @@ function formatEpisode(episode) {
 }
 
 function formatPodcastDetails(podcast, episodes) {
-
-	console.log("FORMAT PODCAST:")
-	console.log(podcast)
 	return {
 		id: podcast.id,
 		title: podcast.title,
@@ -171,7 +168,6 @@ function formatPodcastDetails(podcast, episodes) {
 		episodes: episodes.map(formatEpisode)
 	}
 }
-
 
 module.exports = {
 	getTrendingPodcasts,

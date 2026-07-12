@@ -8,7 +8,7 @@ export async function getPodcastDetails(id) {
 	const response = await fetch(
 		`/api/podcast/${id}`
 	)
-
+	
 	return response.json()
 }
 
@@ -27,7 +27,7 @@ export async function searchPodcasts(query) {
 			{
 				signal: controller.signal,
 			}
-		);
+		)
 
 		const data = await response.json()
 

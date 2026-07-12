@@ -1,21 +1,23 @@
-export function createPodcastPage(data) {
+import { fillMainPodcastInfo } from "./create-pages.js";
+
+export function createPodcastPage(data, title) {
 	if (!Array.isArray(data)) return
 	const sectionWrapper = document.createElement('section')
 	sectionWrapper.classList.add('podcasts')
 
-	sectionWrapper.append(createHeader())
+	sectionWrapper.append(createHeader(title))
 	sectionWrapper.append(createGrid(data))
 
 	return sectionWrapper
 }
 
-function createHeader() {
+function createHeader(title) {
 	const poscastsHeader = document.createElement('div')
 	poscastsHeader.classList.add('podcasts__header')
 
 	const headerTitle = document.createElement('h2')
 	headerTitle.classList.add('podcasts__title')
-	headerTitle.textContent = 'Trending Podcasts'
+	headerTitle.textContent = title
 
 	poscastsHeader.append(headerTitle)
 
@@ -37,27 +39,30 @@ function createCard(podcast) {
 	const cardWrapper = document.createElement('article')
 	cardWrapper.classList.add('podcast-card')
 
-	cardWrapper.append(createCradImage(podcast))
+	cardWrapper.append(createCardImage(podcast))
 	cardWrapper.append(createCardContent(podcast))
 
-
+	cardWrapper.addEventListener('click', () => {
+		fillMainPodcastInfo(podcast.id)
+	})
 
 	return cardWrapper
 }
 
-function createCradImage(podcast) {
-	const imageWrapper = document.createElement('div')
-	imageWrapper.classList.add('podcast-card__image')
+function createCardImage(podcast) {
+	const imageWrapper = document.createElement("div")
+	imageWrapper.classList.add("podcast-card__image")
 
-	const imageItem = document.createElement('img')
-	if (!!podcast.image) {
-		imageItem.src = podcast.image
-	} else if (!!podcast.artwork) {
-		imageItem.src = podcast.artwork
-	}
+	const imageItem = document.createElement("img")
 
-	imageItem.onerror = () => {
-		imageItem.src = "./img/no-image.png"
+	const image =
+		podcast.image ||
+		podcast.artwork
+
+	if (image) {
+		imageItem.src = `/api/image?url=${encodeURIComponent(image)}`
+	} else {
+		imageItem.src = "/img/no-image.png"
 	}
 
 	imageWrapper.append(imageItem)

@@ -1,5 +1,6 @@
-import { getTrendingPodcasts, searchPodcasts } from "../api/podcastApi.js"
+import { getTrendingPodcasts, searchPodcasts, getPodcastDetails } from "../api/podcastApi.js"
 import { createPodcastPage } from "./podcast-list.js"
+import { createPodcastItemPage } from "./podcast-item.js"
 
 const mainItem = document.querySelector('.main')
 
@@ -8,7 +9,7 @@ export async function fillMainPodcastTranding() {
 
 	const response = await getTrendingPodcasts()
 
-	mainItem.append(createPodcastPage(response))
+	mainItem.append(createPodcastPage(response, 'Trending Podcasts'))
 }
 
 export async function fillMainPodcastSearch(query) {
@@ -26,5 +27,13 @@ export async function fillMainPodcastSearch(query) {
 		return
 	}
 
-	mainItem.append(createPodcastPage(response))
+	mainItem.append(createPodcastPage(response, `Search: ${searchItem.value}`))
+}
+
+export async function fillMainPodcastInfo(id) {
+	mainItem.innerHTML = ''
+
+	const response = await getPodcastDetails(id)
+
+	mainItem.append(createPodcastItemPage(response, 'Podcast Info?'))
 }
