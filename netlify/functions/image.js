@@ -1,99 +1,59 @@
 const fs = require("fs")
 const path = require("path")
-const sharp = require("sharp")
 
 
-exports.handler = async(event)=>{
+exports.handler = async (event) => {
 
 	const imageUrl =
 		event.queryStringParameters?.url
 
 
-	if(!imageUrl){
+	if (!imageUrl) {
 		return fallback()
 	}
 
 
-	try{
+	try {
 
-		const controller =
-			new AbortController()
-
-
-		const timeout =
-			setTimeout(
-				()=>controller.abort(),
-				7000
-			)
+		const response = await fetch(imageUrl)
 
 
-		const response =
-			await fetch(imageUrl,{
-				headers:{
-					"User-Agent":
-					"Mozilla/5.0",
-
-					"Accept":
-					"image/*"
-				},
-
-				signal:
-				controller.signal
-			})
-
-
-		clearTimeout(timeout)
-
-
-		if(!response.ok){
+		if (!response.ok) {
 			throw new Error(
-				`HTTP ${response.status}`
+				`Image request failed ${response.status}`
 			)
 		}
 
 
-		const buffer =
-			Buffer.from(
-				await response.arrayBuffer()
-			)
+		const contentType =
+			response.headers.get("content-type")
+			|| "image/jpeg"
 
 
-		const resized =
-			await sharp(buffer)
-				.resize(
-					300,
-					300,
-					{
-						fit:"cover"
-					}
-				)
-				.jpeg({
-					quality:80
-				})
-				.toBuffer()
-
+		const arrayBuffer =
+			await response.arrayBuffer()
 
 
 		return {
 
-			statusCode:200,
+			statusCode: 200,
 
-			headers:{
-				"Content-Type":
-					"image/jpeg",
+			headers: {
+				"Content-Type": contentType,
 
 				"Cache-Control":
-					"public,max-age=86400"
+					"public, max-age=86400"
 			},
 
 			body:
-				resized.toString("base64"),
+				Buffer.from(arrayBuffer)
+					.toString("base64"),
 
-			isBase64Encoded:true
+			isBase64Encoded: true
 		}
 
 
-	}catch(error){
+	} catch(error) {
 
 		console.error(
 			"IMAGE ERROR:",
@@ -107,7 +67,7 @@ exports.handler = async(event)=>{
 
 
 
-function fallback(){
+function fallback() {
 
 	const image =
 		fs.readFileSync(
@@ -120,17 +80,19 @@ function fallback(){
 
 	return {
 
-		statusCode:200,
+		statusCode: 200,
 
-		headers:{
+		headers: {
 			"Content-Type":
-				"image/png"
+				"image/png",
+
+			"Cache-Control":
+				"public, max-age=86400"
 		},
 
 		body:
 			image.toString("base64"),
 
-		isBase64Encoded:true
+		isBase64Encoded: true
 	}
-
 }
