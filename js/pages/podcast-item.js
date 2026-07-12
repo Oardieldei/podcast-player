@@ -116,6 +116,7 @@ function createEpisodes(podcast) {
 
 function createEpisodeCard(episode, podcast) {
 	const article = document.createElement("article")
+	article.dataset.episodeId = episode.id
 	article.classList.add(
 		"episode-card"
 	)
@@ -201,7 +202,7 @@ function createEpisodeActions(episode, podcast) {
 	)
 	listen.textContent = "Listen"
 	listen.addEventListener('click', () => {
-		setCurrentEpisode(episode)
+		setCurrentEpisode(episode, podcast)
 		playEpisode(episode)
 		updatePlayeingEpisodeInfo(episode, podcast)
 	})

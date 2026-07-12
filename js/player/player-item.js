@@ -1,5 +1,6 @@
 import { togglePlay } from "./audio.js"
 import { updatePlayingTime } from "./player-info.js"
+import { getCurrentEpisode } from "./player-state.js"
 
 const audio = document.querySelector("#audioPlayer")
 const playButton = document.querySelector('.player__btn_play')
@@ -12,7 +13,7 @@ export function addPlayerControlsActions() {
 	playButton.addEventListener(
 		"click",
 		() => {
-			if (!playButton.contains('disabled')) togglePlay()
+			if (!playButton.classList.contains('disabled')) togglePlay()
 		}
 	)
 
@@ -38,6 +39,7 @@ export function addPlayerControlsActions() {
 			progressBar.style.width = `${progress}%`
 			progressPoint.style.left = `${progress}%`
 			updatePlayingTime()
+			saveEpisodeTime()
 		}
 	)
 
@@ -48,6 +50,7 @@ export function addPlayerControlsActions() {
 }
 
 export function progressbarAction() {
+	if (!audio.src) return
 	let isDragging = false
 
 	function scrub(e) {
@@ -61,6 +64,12 @@ export function progressbarAction() {
 	}
 
 	progress.addEventListener("pointerdown", (e) => {
+		if (
+			e.target.closest(".player__progress__title") ||
+			e.target.closest(".player__progress_title__info_icon")
+		) {
+			return
+		}
 		isDragging = true
 		progress.setPointerCapture(e.pointerId)
 		scrub(e)
@@ -79,4 +88,10 @@ export function progressbarAction() {
 	progress.addEventListener("pointercancel", () => {
 		isDragging = false
 	})
+}
+
+function saveEpisodeTime() {
+	let episode = getCurrentEpisode()
+	const episodeId = episode.id
+	localStorage.setItem(`ep${episodeId}`, audio.currentTime)
 }

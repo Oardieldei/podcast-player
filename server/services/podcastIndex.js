@@ -144,7 +144,6 @@ async function getPodcastEpisodes(id) {
 }
 
 function formatEpisode(episode) {
-	console.log(episode)
 	return {
 		id: episode.id,
 		title: episode.title,
