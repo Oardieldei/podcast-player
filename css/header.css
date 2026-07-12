@@ -173,12 +173,21 @@
 	position: absolute;
 	bottom: -28px;
 	left: 10px;
+	right: 0;
 	font-size: 14px;
 	color: var(--color-text);
-	white-space: nowrap;
-	overflow: hidden;
-	text-overflow: ellipsis;
-	padding-right: 22px;
+	padding-right: 5px;
+	display: flex;
+  align-items: center;
+}
+
+.player__progress__title_text {
+	max-width: 95%;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+	color: var(--color-text-light);
 }
 
 .player__progress__title_podcast {
@@ -187,7 +196,8 @@
 }
 
 .player__progress__title_separator,
-.player__progress__title_episode {
+.player__progress__title_episode,
+.player__time {
 	color: var(--color-text-light);
 	font-weight: 500;
 }
@@ -264,6 +274,10 @@
 .playlist svg > circle {
 	stroke: none;
 	fill: var(--color-text);
+}
+
+.displayNone {
+	display: none;
 }
 
 @media (hover: hover) and (pointer: fine) {

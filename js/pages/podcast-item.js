@@ -1,10 +1,14 @@
+import { playEpisode } from "../player/audio.js"
+import { setCurrentEpisode } from "../player/player-state.js"
+import { updatePlayeingEpisodeInfo } from "../player/player-info.js"
+
 export function createPodcastItemPage(podcast) {
 	const section = document.createElement("section")
 	section.classList.add("podcast-page")
 
 	section.append(
 		createPodcastInfo(podcast),
-		createEpisodes(podcast.episodes)
+		createEpisodes(podcast)
 	)
 
 	return section
@@ -84,7 +88,8 @@ function createCategories(categories = []) {
 	return wrapper
 }
 
-function createEpisodes(episodes = []) {
+function createEpisodes(podcast) {
+	const episodes = podcast.episodes || []
 	const wrapper = document.createElement("div")
 	wrapper.classList.add("episodes")
 
@@ -97,7 +102,7 @@ function createEpisodes(episodes = []) {
 
 	episodes.forEach(episode => {
 		list.append(
-			createEpisodeCard(episode)
+			createEpisodeCard(episode, podcast)
 		)
 	})
 
@@ -109,7 +114,7 @@ function createEpisodes(episodes = []) {
 	return wrapper
 }
 
-function createEpisodeCard(episode) {
+function createEpisodeCard(episode, podcast) {
 	const article = document.createElement("article")
 	article.classList.add(
 		"episode-card"
@@ -118,7 +123,7 @@ function createEpisodeCard(episode) {
 	article.append(
 		createEpisodeImage(episode),
 		createEpisodeContent(episode),
-		createEpisodeActions()
+		createEpisodeActions(episode, podcast)
 	)
 
 	return article
@@ -183,7 +188,7 @@ function createEpisodeContent(episode) {
 	return wrapper
 }
 
-function createEpisodeActions() {
+function createEpisodeActions(episode, podcast) {
 	const wrapper = document.createElement("div")
 	wrapper.classList.add(
 		"episode-card__actions"
@@ -195,6 +200,11 @@ function createEpisodeActions() {
 		"episode-card__button_listen"
 	)
 	listen.textContent = "Listen"
+	listen.addEventListener('click', () => {
+		setCurrentEpisode(episode)
+		playEpisode(episode)
+		updatePlayeingEpisodeInfo(episode, podcast)
+	})
 
 	const playlist = document.createElement("button")
 	playlist.classList.add(
