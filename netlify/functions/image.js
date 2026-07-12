@@ -15,7 +15,12 @@ exports.handler = async (event) => {
 
 	try {
 
-		const response = await fetch(imageUrl)
+		const response = await fetch(imageUrl, {
+			headers: {
+				"User-Agent":
+					"Mozilla/5.0 (Windows NT 10.0; Win64; x64)"
+			}
+		})
 
 
 		if (!response.ok) {
@@ -53,7 +58,7 @@ exports.handler = async (event) => {
 		}
 
 
-	} catch(error) {
+	} catch (error) {
 
 		console.error(
 			"IMAGE ERROR:",
@@ -72,7 +77,8 @@ function fallback() {
 	const image =
 		fs.readFileSync(
 			path.join(
-				__dirname,
+				process.cwd(),
+				"img",
 				"no-image.png"
 			)
 		)
@@ -87,7 +93,7 @@ function fallback() {
 				"image/png",
 
 			"Cache-Control":
-				"public, max-age=86400"
+				"public,max-age=86400"
 		},
 
 		body:
