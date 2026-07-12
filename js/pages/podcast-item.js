@@ -1,6 +1,7 @@
 import { playEpisode } from "../player/audio.js"
 import { setCurrentEpisode } from "../player/player-state.js"
 import { updatePlayeingEpisodeInfo, getReadableTime } from "../player/player-info.js"
+import { addToPlaylist } from "../sub/playlist-storage.js"
 
 export function createPodcastItemPage(podcast) {
 	const section = document.createElement("section")
@@ -210,10 +211,22 @@ function createEpisodeActions(episode, podcast) {
 	const playlist = document.createElement("button")
 	playlist.classList.add(
 		"episode-card__button",
-		"episode-card__button_playlist"
+		"episode-card__button_playlist",
+		"episode-playlist-button"
 	)
-	playlist.textContent =
-		"Add to Playlist"
+	playlist.textContent = "Add to Playlist"
+
+	playlist.addEventListener(
+		"click",
+		(event) => {
+
+			event.stopPropagation()
+
+			addToPlaylist(episode, podcast)
+
+			showPlaylistSuccess(playlist)
+		}
+	)
 
 	wrapper.append(
 		listen,
@@ -221,4 +234,15 @@ function createEpisodeActions(episode, podcast) {
 	)
 
 	return wrapper
+}
+
+function showPlaylistSuccess(button) {
+	const oldText = button.textContent
+	button.textContent = "Added ✓"
+	button.classList.add("added")
+
+	setTimeout(() => {
+		button.textContent = oldText
+		button.classList.remove("added")
+	}, 1200)
 }

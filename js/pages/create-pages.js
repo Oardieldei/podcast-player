@@ -1,6 +1,7 @@
 import { getTrendingPodcasts, searchPodcasts, getPodcastDetails } from "../api/podcastApi.js"
 import { createPodcastPage } from "./podcast-list.js"
 import { createPodcastItemPage } from "./podcast-item.js"
+import { createPlaylistPage } from "./playlist.js"
 
 const mainItem = document.querySelector('.main')
 
@@ -62,4 +63,12 @@ function showLoader() {
 
 function hideLoader() {
 	loader.classList.add("displayNone")
+}
+
+export function fillMainPlaylist() {
+	mainItem.innerHTML = ""
+
+	mainItem.append(
+		createPlaylistPage()
+	)
 }

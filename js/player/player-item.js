@@ -1,6 +1,10 @@
 import { togglePlay } from "./audio.js"
 import { updatePlayingTime } from "./player-info.js"
-import { getCurrentEpisode } from "./player-state.js"
+import { getCurrentEpisode, getCurrentPodcast } from "./player-state.js"
+import {
+	addToPlaylist,
+	isInPlaylist
+} from "../sub/playlist-storage.js"
 
 const audio = document.querySelector("#audioPlayer")
 const playButton = document.querySelector('.player__btn_play')
@@ -8,6 +12,7 @@ const progress = document.querySelector('.player__progress')
 const progressBar = document.querySelector('.player__progress_filled')
 const progressPoint = document.querySelector('.player__progress_point')
 const progressTitle = document.querySelector('.player__progress__title')
+const playlistButton = document.querySelector("#playlist-add")
 
 export function addPlayerControlsActions() {
 	playButton.addEventListener(
@@ -47,6 +52,32 @@ export function addPlayerControlsActions() {
 		playButton.classList.remove('disabled')
 		progressTitle.classList.remove('displayNone')
 	})
+
+	playlistButton.addEventListener("click", () => {
+		const current = {}
+		current.episode = getCurrentEpisode()
+		current.podcast = getCurrentPodcast()
+
+		if (!current) {
+			return
+		}
+
+		const added =	addToPlaylist(current.episode, current.podcast)
+
+		showPlaylistSuccess(playlistButton)
+	}
+	)
+}
+
+function showPlaylistSuccess(button) {
+	const oldText = button.textContent
+	button.textContent = "✓"
+	button.classList.add("added")
+
+	setTimeout(() => {
+		button.textContent = oldText
+		button.classList.remove("added")
+	}, 1200)
 }
 
 export function progressbarAction() {

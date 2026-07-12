@@ -207,6 +207,14 @@
 	transform: scale(1.03);
 }
 
+.episode-playlist-button {
+	transition: .2s ease;
+}
+
+.episode-playlist-button.added {
+	transform: scale(1.05);
+}
+
 @media (hover: hover) and (pointer: fine) {
 	.episode-card:hover {
 		transform: translateY(-3px);

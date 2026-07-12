@@ -5,7 +5,7 @@ export function playEpisode(episode) {
 	if (localStorage.getItem(`ep${episode.id}`)) {
 		const currentTimeInfo = localStorage.getItem(`ep${episode.id}`)
 		audio.addEventListener('loadedmetadata', () => {
-			audio.currentTime = parseFloat(currentTimeInfo)
+			audio.currentTime = Math.max(0, parseFloat(currentTimeInfo) - 10)
 		}, { once: true })
 	} else {
 		audio.currentTime = 0
