@@ -1,3 +1,6 @@
+const fs = require("fs")
+const path = require("path")
+
 exports.handler = async (event) => {
 
 	const imageUrl =
@@ -76,11 +79,30 @@ exports.handler = async (event) => {
 
 function fallback() {
 
+	const filePath =
+		path.join(
+			process.cwd(),
+			"img",
+			"no-image.png"
+		)
+
+
+	const image =
+		fs.readFileSync(filePath)
+
+
 	return {
-		statusCode: 302,
+		statusCode: 200,
 
 		headers: {
-			Location: "/img/no-image.png"
-		}
+			"Content-Type": "image/png",
+			"Cache-Control":
+				"public, max-age=86400"
+		},
+
+		body:
+			image.toString("base64"),
+
+		isBase64Encoded: true
 	}
 }
