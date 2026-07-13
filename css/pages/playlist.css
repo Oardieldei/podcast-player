@@ -1,0 +1,29 @@
+.playlist-page {
+	width: 100%;
+	padding: 30px;
+	display: flex;
+	flex-direction: column;
+	gap: 24px;
+}
+
+.playlist-page__title {
+	font-size: var(--font-title);
+	color: var(--color-text);
+	font-weight: 700;
+}
+
+.playlist-page__empty {
+	width: 100%;
+	padding: 40px;
+	background-color: var(--color-surface);
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius-md);
+	color: var(--color-text-light);
+	text-align: center;
+}
+
+.playlist-page__list {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+}

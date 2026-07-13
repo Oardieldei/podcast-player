@@ -1,0 +1,36 @@
+{
+	"name": "podcast-player",
+	"version": "1.0.0",
+	"description": "",
+	"main": "index.js",
+	"scripts": {
+		"test": "echo \"Error: no test specified\" && exit 1",
+		"dev": "netlify dev"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/Oardieldei/podcast-player.git"
+	},
+	"keywords": [],
+	"author": "",
+	"license": "ISC",
+	"type": "commonjs",
+	"bugs": {
+		"url": "https://github.com/Oardieldei/podcast-player/issues"
+	},
+	"homepage": "https://github.com/Oardieldei/podcast-player#readme",
+	"dependencies": {
+		"cors": "^2.8.6",
+		"dotenv": "^17.4.2",
+		"express": "^5.2.1"
+	},
+	"devDependencies": {
+		"netlify-cli": "^26.2.0"
+	},
+	"allowScripts": {
+		"@parcel/watcher@2.5.6": true,
+		"esbuild@0.28.0": true,
+		"netlify-cli@26.2.0": true,
+		"sharp@0.34.5": true
+	}
+}
